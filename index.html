@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盧浩宇的影片作品集</title>
+<meta name="claude:search" content="盧浩宇的個人影片作品集網站。黑底頁面，開頭是照片和累積觀看數，往下是藤球介紹片、啦啦隊競賽、野餐社、畢業歌 MV、Bocchi the Rocket 等作品，點封面就能觀看影片，也看得到製作時的時間軸。也可稱為 video portfolio、reel、影像作品集。">
+<style>
+/* 沿用原本 Figma 作品集的語言：純黑、思源黑體、圓角圖片、YouTube 紅按鈕 */
+@font-face{font-family:"TC";src:url(fonts/tc.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--red:#f03224;--soft:#b9bcc0;--gap:clamp(1.5rem,4vw,3.5rem)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:400 1.0625rem/1.7 "TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1,h2,h3{line-height:1.25;font-weight:900}
+img{display:block;width:100%;height:auto}
+.wrap{width:min(100% - 2.5rem,70rem);margin-inline:auto}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:var(--gap);align-items:center;padding-block:clamp(2rem,8vh,5rem) clamp(3rem,9vh,6rem)}
+.top .hi{font-size:clamp(1.25rem,2.2vw,1.625rem);font-weight:300}
+.top .hi b{font-weight:900}
+h1{text-wrap:balance;font-size:clamp(2rem,5vw,3.75rem);margin:.25rem 0 clamp(1.75rem,5vh,3rem)}
+.top>img{border-radius:1.75rem}
+.sum{display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,5vw,4rem)}
+.sum h2{display:flex;align-items:center;gap:.55rem;font-size:1.125rem;font-weight:700;margin:0 0 .5rem}
+.sum svg{height:1.6rem;width:auto;flex:none}.sum .youtube{color:var(--red)}
+.sum dl{display:flex;gap:clamp(1.25rem,2.5vw,2rem)}
+.sum dl div{display:flex;flex-direction:column-reverse}
+.sum dt{color:var(--soft);font-size:1rem}
+.sum dd{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.2;white-space:nowrap}
+.asof{color:var(--soft);font-size:.875rem;margin-top:1rem}
+
+section{padding-block:clamp(2.5rem,8vh,5rem)}
+.row{display:grid;gap:var(--gap);align-items:center}
+.row.tall{grid-template-columns:clamp(13rem,30vw,20rem) minmax(0,1fr)}
+.row.tall.flip{grid-template-columns:minmax(0,1fr) clamp(13rem,30vw,20rem)}
+.row.even{grid-template-columns:1fr 1fr}
+.flip .film{order:2}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);margin-bottom:.6rem}
+h3{font-size:1.25rem;margin-bottom:.6rem}
+.txt>p{max-width:32rem;color:#dfe1e3}
+.cover{display:block;position:relative;border-radius:1.25rem;overflow:hidden;background:#16181a}
+.cover img{object-fit:cover}
+.tallfilm .cover img{aspect-ratio:9/16}.widefilm .cover img{aspect-ratio:16/9}
+.go{position:absolute;left:.9rem;bottom:.9rem;background:#fff;color:#000;font-weight:700;line-height:1;border-radius:99px;padding:.7rem 1.1rem .7rem 2.3rem;transition:background .15s,color .15s}
+.go::before{content:"";position:absolute;left:1.1rem;top:50%;translate:0 -50%;border:solid transparent;border-width:.4rem 0 .4rem .65rem;border-left-color:currentColor}
+.cover:hover .go{background:var(--red);color:#fff}
+.data{color:var(--soft);padding:.7rem .25rem 0;word-spacing:.1em}
+.data b{color:#fff;font-size:1.25rem;font-weight:900}.data b+b{margin-left:1rem}
+.shot{border-radius:1.25rem;background:#16181a}
+.fl{margin-top:2.25rem}
+.flhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}.flhead h3{margin:0}
+#seam{font:inherit;font-weight:700;line-height:1;color:#fff;background:var(--red);border:0;border-radius:99px;padding:.75rem 1.2rem;min-width:6rem;cursor:pointer}
+#seam:hover{background:#ff5243}
+.tl{position:relative;border-radius:1rem;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tl img{pointer-events:none}
+.scrub{display:grid;grid-template-columns:minmax(4.5rem,16%) minmax(0,1fr);gap:.75rem;align-items:center}
+.scrub video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:.9rem;background:#16181a;cursor:pointer}
+#ph{position:absolute;inset:0 auto 0 11.4%;width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.seam{pointer-events:none;position:absolute;inset:0 auto 0 61.15%;border-left:3px solid var(--red)}
+.seam b{position:absolute;left:.5rem;top:50%;white-space:nowrap;line-height:1} 
+.songs{color:var(--soft);font-size:.9375rem;margin-top:.6rem}
+.songs a{color:#fff;font-weight:700;text-underline-offset:.25em}
+.ae{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.25rem;align-items:center;margin-top:1.75rem}
+.ae h3{margin-bottom:.25rem}.ae p{color:#dfe1e3}
+.withcrew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:center}
+.crew{display:grid;gap:.6rem;max-width:26rem}
+.crew img{border-radius:.9rem}
+.me{position:relative}
+.me span{position:absolute;left:var(--x);top:var(--y);translate:-50% -100%;background:var(--red);font-weight:900;line-height:1;border-radius:.4rem;padding:.3rem .4rem;font-size:.9375rem}
+.me span::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -1px;border:solid transparent;border-width:.45rem .35rem 0;border-top-color:var(--red)}
+.crew .me span{font-size:.8125rem}
+.star .film{margin-top:1.5rem;order:0}
+.clip video{display:block;width:100%;aspect-ratio:720/1070;object-fit:cover;object-position:50% 41%;border-radius:1.25rem;background:#16181a}
+.clip figcaption{color:var(--soft);padding:.7rem .25rem 0}
+.mv .txt{margin-bottom:1.5rem}
+.credit{font-size:.875rem;margin-top:.5rem}
+.txt>.credit{color:var(--soft)}
+footer{border-top:1px solid #33373a;display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding-block:2rem 3.5rem;margin-top:2rem}
+footer a{color:#fff;font-weight:700;text-underline-offset:.3em;padding-block:.4rem}
+
+@media (max-width:900px){
+ .ae{grid-template-columns:1fr;gap:.75rem}.withcrew{grid-template-columns:1fr;gap:1.25rem}.crew{max-width:15rem}.data{font-size:.9375rem}.data b{font-size:1.0625rem}.data b+b{margin-left:.5rem}.go{left:.6rem;bottom:.6rem;font-size:.9375rem}
+}
+@media (max-width:600px){
+ .top{grid-template-columns:1fr}.top>img{order:-1;width:min(100%,17rem)}
+ .row.tall,.row.tall.flip,.row.even{grid-template-columns:1fr}
+ .flip .film{order:0}.tallfilm,.clip{width:min(100%,20rem)}
+ .film{order:0}.seam b{font-size:.8125rem}
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <p class="hi">Hi~我是<b>盧浩宇</b></p>
+    <h1>這些是我最自豪的作品</h1>
+    <div class="sum">
+      <div><h2><svg class="youtube" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>YouTube</h2>
+        <dl><div><dt>觀看</dt><dd>142 萬</dd></div><div><dt>訂閱</dt><dd>2,150</dd></div></dl></div>
+      <div><h2><svg class="instagram" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>Instagram</h2>
+        <dl><div><dt>觀看</dt><dd>11.5 萬</dd></div></dl></div>
+    </div>
+    <p class="asof">2026 年 12 月統計</p>
+  </div>
+  <img src="img/me.webp" alt="盧浩宇的黑白肖像" width="900" height="896">
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="row tall">
+      <div class="film tallfilm">
+        <a class="cover" href="https://www.instagram.com/reel/DVYJK2dk1-y/" target="_blank" rel="noopener" aria-label="觀看藤球介紹片"><img src="img/takraw.webp" alt=""><span class="go">在 Instagram 觀看</span></a>
+        <p class="data"><b>4 萬</b> 次觀看 <b>956</b> 個讚</p>
+      </div>
+      <div class="txt">
+        <h2>藤球介紹片</h2>
+        <p>一分鐘認識「用腳踢的排球」。大量使用 After Effects 遮罩與特效。</p>
+        <div class="fl"><div class="flhead"><h3>兩首歌接成一首</h3><button type="button" id="seam">聽接點</button></div>
+          <div class="scrub"><video id="film" src="media/seam.mp4" poster="img/seam.webp" playsinline preload="auto" aria-label="接點前後的影片畫面"></video>
+          <div class="tl" id="tl" role="slider" tabindex="0" aria-label="配樂時間軸，拖曳可試聽" aria-valuemin="0" aria-valuemax="7.5" aria-valuenow="0"><img src="img/takraw-fl.webp" alt="FL Studio 時間軸：BAM BAM 接到 Galaxy Groove"><span class="seam"><b>接點</b></span><i id="ph"></i></div></div>
+          <p class="songs"><a href="https://artlist.io/royalty-free-music/song/bam-bam/138058" target="_blank" rel="noopener">BAM BAM</a>（Out of Flux）接 <a href="https://artlist.io/royalty-free-music/song/galaxy-groove/113500" target="_blank" rel="noopener">Galaxy Groove</a>（Yarin Primak）</p></div>
+        <div class="ae">
+          <img class="shot" src="img/takraw-ae.webp" alt="After Effects 畫面：發光的球場邊線與地上的羽球場三個字">
+          <div><h3>把字貼在球場地板上</h3><p>用 camera tracking，鏡頭移動時字也留在原地。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row tall flip">
+      <div class="film tallfilm">
+        <a class="cover" href="https://www.instagram.com/reel/DQ0uuzuE1HR/" target="_blank" rel="noopener" aria-label="觀看啦啦隊競賽"><img src="img/cheer.webp" alt=""><span class="go">在 Instagram 觀看</span></a>
+        <p class="data"><b>4.5 萬</b> 次觀看 <b>1,232</b> 個讚</p>
+      </div>
+      <div class="withcrew">
+        <div class="txt"><h2>啦啦隊競賽</h2>
+        <p>和夥伴一起拍攝、剪輯，從賽前練習跟到比賽結束。</p></div>
+        <div class="crew">
+          <img src="img/crew-shooting.webp" alt="我在場邊扶著相機取景">
+          <div class="me" style="--x:61.6%;--y:17%"><img src="img/crew-group.webp" alt="六位校園記者的合照"><span>我</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row tall">
+      <div class="film tallfilm">
+        <a class="cover" href="https://www.instagram.com/reel/DdTasq3zU5m/" target="_blank" rel="noopener" aria-label="觀看野餐社影片"><img src="img/picnic.webp" alt=""><span class="go">在 Instagram 觀看</span></a>
+        <p class="data"><b>7,270</b> 次觀看 <b>106</b> 個讚</p>
+      </div>
+      <div class="txt">
+        <h2>野餐社</h2>
+        <p>與野餐社合作的宣傳片，練習以 HLG 作為調色媒介。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row tall flip star">
+      <div>
+        <div class="txt"><h2>Be The Star</h2>
+        <p>師大 119 級伯樂大學堂營歌 MV，負責場記、剪輯與調色。</p></div>
+        <div class="film widefilm">
+        <a class="cover" href="https://www.youtube.com/watch?v=Mo467Y_a2fc" target="_blank" rel="noopener" aria-label="觀看伯樂大學堂營歌 MV Be The Star"><img src="img/bethestar.webp" alt=""><span class="go">在 YouTube 觀看</span></a>
+        <p class="data"><b>12,603</b> 次觀看 <b>105</b> 個讚</p>
+      </div>
+      </div>
+      <figure class="clip"><video src="media/grading.mp4" poster="img/grading.webp" controls playsinline loop preload="metadata" aria-label="調色前後對比短片"></video><figcaption>調色前後與節點</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="mv">
+    <div class="txt"><h2>師大畢業歌 MV</h2><p>負責側拍，拍攝並剪輯幕後花絮。</p></div>
+    <div class="me" style="--x:69.8%;--y:31%"><img class="shot" src="img/mv.webp" alt="劇組與樂團在夜晚操場上的合照"><span>我</span></div>
+  </section>
+
+  <section>
+    <div class="row even">
+      <div class="film widefilm">
+        <a class="cover" href="https://www.youtube.com/watch?v=tPXWv8kaVNk" target="_blank" rel="noopener" aria-label="觀看Bocchi the Rocket"><img src="img/bocchi.webp" alt=""><span class="go">在 YouTube 觀看</span></a>
+        <p class="data"><b>120 萬</b> 次觀看 <b>8 萬</b> 個讚</p>
+      </div>
+      <div class="txt">
+        <h2>Bocchi the Rocket</h2>
+        <p>《孤獨搖滾！》的二創 3D 動畫，用 Blender 和 After Effects 製作。</p>
+        <p class="credit">部分角色模型取自 のがみな 的作品。</p>
+      </div>
+    </div>
+    <img class="shot" style="margin-top:var(--gap)" src="img/bocchi-timeline.webp" alt="Blender 工作畫面與動畫曲線">
+  </section>
+
+  <section>
+    <div class="row even flip">
+      <div class="film widefilm">
+        <a class="cover" href="https://www.youtube.com/watch?v=721oPconiQ4" target="_blank" rel="noopener" aria-label="觀看就是藥對決"><img src="img/joe.webp" alt=""><span class="go">在 YouTube 觀看</span></a>
+        <p class="data"><b>1,676</b> 次觀看 <b>70</b> 個讚</p>
+      </div>
+      <div class="txt">
+        <h2>就是藥對決</h2>
+        <p>Joeman 節目片頭的惡搞版，用 After Effects 製作。</p>
+      </div>
+    </div>
+    <img class="shot" style="margin-top:var(--gap)" src="img/joe-timeline.webp" alt="After Effects 時間軸">
+  </section>
+
+  <section>
+    <div class="row even">
+      <div class="film widefilm">
+        <a class="cover" href="https://www.youtube.com/watch?v=HrX9vi1kdwE" target="_blank" rel="noopener" aria-label="觀看師大設計系展宣傳片"><img src="img/award.webp" alt=""><span class="go">在 YouTube 觀看</span></a>
+        <p class="data"><b>146</b> 次觀看 <b>4</b> 個讚</p>
+      </div>
+      <div class="txt">
+        <h2>師大設計系展</h2>
+        <p>系展的動態宣傳片，用 After Effects 製作。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://www.youtube.com/@Block-Studio" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.instagram.com/brian.lu.u/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@block__studio" target="_blank" rel="noopener">TikTok</a>
+</footer>
+<script>
+{
+  // FL Studio 截圖就是時間軸：把水平位置換算成影片秒數
+  const SEAM = 8 * 60 / 113;           // 113 BPM 的兩小節
+  const X = 864 / 1413;                // 接點在截圖裡的位置
+  const PER_SEC = 351.5 / (240 / 113) / 1413;
+  const FROM = -4.2, TO = 3.3;
+  const $ = (id) => document.getElementById(id);
+  const film = $('film'), tl = $('tl'), ph = $('ph'), btn = $('seam');
+  // 整段先載進記憶體，拖曳時才能立刻跳到任何位置
+  fetch('media/seam.mp4').then((r) => r.ok ? r.blob() : Promise.reject()).then((b) => { if (film.paused && !film.currentTime) film.src = URL.createObjectURL(b); }).catch(() => {});
+  let drag = false;
+  const clamp = (t) => Math.min(TO, Math.max(FROM, t));
+  const rel = () => film.currentTime - SEAM;
+  const draw = () => {
+    const t = clamp(rel());
+    ph.style.left = (X + t * PER_SEC) * 100 + '%';
+    tl.setAttribute('aria-valuenow', (t - FROM).toFixed(1));
+    tl.setAttribute('aria-valuetext', t < 0 ? 'BAM BAM' : 'Galaxy Groove');
+  };
+  const seek = (t) => { film.currentTime = SEAM + clamp(t); draw(); };
+  const play = () => film.play().catch(() => {});
+  const tick = () => {
+    draw();
+    if (!film.paused) requestAnimationFrame(tick);
+  };
+  film.addEventListener('play', () => { document.querySelectorAll('video').forEach((v) => v !== film && v.pause()); btn.textContent = '暫停'; requestAnimationFrame(tick); });
+  film.addEventListener('pause', () => { btn.textContent = '聽接點'; });
+  film.addEventListener('ended', draw);
+  document.querySelectorAll('video').forEach((v) => v !== film && v.addEventListener('play', () => film.pause()));
+  film.addEventListener('click', () => { if (film.paused) play(); else film.pause(); });
+  btn.addEventListener('click', () => { if (!film.paused) return film.pause(); seek(-2.2); play(); });
+  const at = (e) => { const r = tl.getBoundingClientRect(); return ((e.clientX - r.left) / r.width - X) / PER_SEC; };
+  tl.addEventListener('pointerdown', (e) => { drag = true; tl.setPointerCapture(e.pointerId); seek(at(e)); });
+  tl.addEventListener('pointermove', (e) => { if (drag) seek(at(e)); });
+  tl.addEventListener('pointerup', () => { if (drag) { drag = false; play(); } });
+  tl.addEventListener('pointercancel', () => { drag = false; });
+  tl.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -.25, ArrowRight: .25 }[e.key];
+    if (d) { e.preventDefault(); seek(clamp(rel()) + d); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (film.paused) play(); else film.pause(); }
+  });
+}
+</script>
+</body>
+</html>
